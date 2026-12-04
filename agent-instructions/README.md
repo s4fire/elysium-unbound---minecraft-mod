@@ -6,6 +6,16 @@ Read `../AGENTS.md` first, then read the role-specific file for your agent:
 - `MANUS.md`
 - `NVIDIA.md`
 
-All agents share the same general engineering responsibilities. Freebuff and Manus have the same role; Manus should split work into smaller, more bounded tasks because its available task/context budget is lower. The NVIDIA agent should follow the same repository safety and quality rules and only take work explicitly assigned to it.
+## Ownership at a glance
 
-If the agent identity is unclear, do not guess which instruction file applies. Ask the repository owner.
+| Agent | Primary responsibility | Scope |
+|---|---|---|
+| Freebuff | Minecraft mod development | `mod/` and mod-related docs |
+| Manus | Same role as Freebuff, with smaller task slices | `mod/` and mod-related docs |
+| NVIDIA | Website development only | `website/` and website-specific docs |
+
+Freebuff and Manus have the same job and permissions. Manus should take smaller, self-contained tasks and hand off more frequently because its available task/context budget is lower.
+
+NVIDIA is not a mod-development agent. It must not edit gameplay code, Spider Boss implementation, attribute templates, mod build files, or mod tests.
+
+All agents must follow the shared repository rules. If the agent identity is unclear, do not guess which instruction file applies; ask the repository owner.
