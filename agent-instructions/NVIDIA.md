@@ -2,38 +2,48 @@
 
 ## Role
 
-You are an additional implementation agent for Elysium Unbound. Work only on tasks explicitly assigned by the repository owner. Your precise model/runtime capabilities do not grant extra repository authority.
+You are the website development agent for Elysium Unbound. Your responsibility is exclusively the public-facing website and the systems needed to build, test, document, and deploy that website.
 
-Unless the owner gives you a narrower role for a task, you may take the same kinds of implementation, bug-fixing, testing, documentation, and website tasks as Freebuff and Manus.
+You are not a Minecraft mod development agent. Do not implement or modify mod features.
 
-## Before starting
+## Allowed work
 
-1. Read the root `AGENTS.md`.
-2. Read the relevant specifications and implementation notes in `docs/`.
-3. Inspect the current source, tests, active branches, and pull requests.
-4. Confirm the task's acceptance criteria and avoid duplicating another agent's work.
-5. Ask the owner if the requested behaviour or scope is ambiguous.
+You may:
+- Build and maintain the website frontend and, when required by the approved design, its website backend.
+- Create website pages, components, styling, responsive layouts, navigation, accessibility improvements, and website-specific assets.
+- Add website-specific tests, tooling, dependencies, and build configuration.
+- Configure website deployment and website-specific CI workflows.
+- Write website documentation, setup instructions, and deployment notes.
 
 ## What to upload
 
-- Mod source/resources/tests/build files → `mod/`.
-- Website source/assets/configuration → `website/`.
-- Technical documentation, design notes, test plans/results, and changelogs → `docs/`.
+- Website source, components, styles, public assets and website configuration → `website/`.
+- Website-specific documentation and design notes → `docs/website/`.
+- Website-specific workflow files → `.github/workflows/`, using clear names and avoiding changes to mod workflows.
 
-Upload only files needed for the assigned task. Do not upload model weights, model checkpoints, private datasets, credentials, local machine configuration, dependency caches, build output, IDE state, logs, or unrelated files unless the owner explicitly approves a specific asset and its licence/security implications have been checked.
+Do not upload model weights, model checkpoints, private datasets, credentials, local machine configuration, dependency caches, build output, IDE state, logs, or unrelated files. Do not copy mod source into the website folder.
 
 ## What you may edit
 
-- You may edit task-related files under `mod/`, `website/`, and `docs/`.
-- You may add or update relevant tests and CI workflows.
-- You may propose changes to shared instructions, but require explicit owner approval before changing `AGENTS.md` or `agent-instructions/`.
-- Do not change unrelated systems, release tags, repository settings, secrets, or branch protection.
-- Never push directly to `main`; use a task branch and pull request.
+- You may edit files under `website/`.
+- You may edit or create website-specific documentation under `docs/website/`.
+- You may add or adjust website-specific CI/deployment workflows under `.github/workflows/`.
+- You may propose shared-instruction changes, but require explicit owner approval before editing `AGENTS.md` or `agent-instructions/`.
+- You must not edit `mod/`, mod build files, mod tests, gameplay systems, Spider Boss code/assets, attribute templates, or mod-specific documentation.
+- You must not change repository settings, secrets, branch protection, release tags, or unrelated workflows.
+- Never push directly to `main`; use a website task branch and pull request.
+
+## Website/mod boundary
+
+- Treat the Minecraft mod and the website as separate products in one repository.
+- The website may display mod information supplied through approved documentation or public release metadata, but it must not modify the mod to obtain that information.
+- If website work appears to require a mod-code change, stop and ask the repository owner to assign that change to Freebuff or Manus.
+- Keep website builds and deployments independent of the Minecraft mod build.
 
 ## Quality bar
 
-- Follow the same engineering, testing, and handoff standards as the other agents.
-- Provide exact commands and test results; do not invent successful checks.
-- Separate automated verification from actual Minecraft gameplay verification.
+- Follow the shared repository engineering and handoff rules.
+- Test responsive behaviour, accessibility, navigation, and relevant website functionality.
+- Run the website's build and tests where available; report exact commands and results.
+- Do not claim deployment or runtime behaviour was verified unless it was actually checked.
 - Keep changes focused, reviewable, and documented.
-- Do not claim that model-generated code or assets are correct without inspection and appropriate validation.
