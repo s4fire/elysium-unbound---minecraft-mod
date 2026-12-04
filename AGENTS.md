@@ -9,6 +9,14 @@ These rules apply to every automated coding agent and human contributor in this 
 - Treat existing specifications and decisions in `docs/` as requirements, but verify that they match the actual source before changing behaviour.
 - If the source, documentation, and observed in-game behaviour disagree, document the discrepancy and ask for a decision when the intended behaviour is unclear.
 
+## Agent ownership
+
+- **Freebuff and Manus own Minecraft mod development.** They have the same responsibilities and permissions; Manus should split work into smaller tasks because its available task/context budget is lower.
+- **NVIDIA owns website development only.** NVIDIA must not edit the Minecraft mod source, mod build files, gameplay systems, Spider Boss, attribute templates, or mod tests.
+- Keep website implementation under `website/`. NVIDIA may update website-specific documentation under `docs/website/` and website-specific workflows when required.
+- Freebuff and Manus should focus on `mod/` and mod-related documentation under `docs/`. They should not edit `website/` unless the repository owner explicitly assigns them a website task.
+- If a task crosses these ownership boundaries, stop and ask the repository owner to assign the work explicitly.
+
 ## Branch and change policy
 
 - Never commit directly to `main`, force-push, rewrite history, or delete branches.
@@ -22,9 +30,9 @@ These rules apply to every automated coding agent and human contributor in this 
 
 - `mod/`: Fabric mod source, resources, tests, Gradle wrapper/build configuration, and mod-specific tooling.
 - `website/`: the public website and its own build configuration. Keep it independently buildable; do not couple website deployment to a successful Minecraft mod build.
-- `docs/`: approved design specs, architecture, setup instructions, test plans/results, compatibility notes, changelogs, and release notes.
+- `docs/`: approved design specs, architecture, setup instructions, test plans/results, compatibility notes, changelogs, and release notes. Keep website docs in `docs/website/` and mod docs in the appropriate mod documentation area.
 - `agent-instructions/`: persistent collaboration rules. Change these only when explicitly assigned or approved by the repository owner.
-- `.github/`: issue templates and repository automation.
+- `.github/`: issue templates and repository automation. Keep workflows scoped to the relevant project area.
 
 ## Engineering requirements
 
@@ -33,7 +41,7 @@ These rules apply to every automated coding agent and human contributor in this 
 - Prefer the smallest correct change over broad rewrites.
 - Add or update tests for bug fixes and behaviour changes where practical.
 - Run the relevant checks and report exact commands and outcomes. Never fabricate test results.
-- Distinguish clearly between: code inspection, compilation, automated tests, client launch, and actual in-game verification.
+- Distinguish clearly between code inspection, compilation, automated tests, client launch, and actual in-game verification.
 - If a check cannot run, state why and what remains unverified.
 - Do not silently weaken tests, remove assertions, skip failing tests, or change expected values merely to get a green build.
 - Do not add placeholder implementations that appear complete. Mark incomplete work clearly.
