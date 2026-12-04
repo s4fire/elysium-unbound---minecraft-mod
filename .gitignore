@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Java
+*.class
+hs_err_pid*
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+
+# Logs and crash reports
+*.log
+crash-reports/
+logs/
+
+# Local Minecraft data
+run/
+saves/
+screenshots/
