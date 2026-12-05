@@ -1,0 +1,8 @@
+ELYSIUM UNBOUND 0.9.11 — SPIDER MECH ASSET PACKAGE
+
+Source artifact: Elysium-Unbound-0.9.11.jar
+Source JAR SHA-256: 4da59877b574effc9d7cbeb8917fa8119f260a5e87fc460cc249a16f701d0e2e
+
+This package contains the extracted GeckoLib model, texture, and animation definitions, plus SPIDER-MECH-MOVES.md describing the implemented attacks and mechanics.
+
+The files are extracted from the compiled JAR and are not a standalone mod.
